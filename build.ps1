@@ -10,14 +10,13 @@ if (-not $env:VCPKG_ROOT) {
 }
 
 if (-not $env:LIBCLANG_PATH) {
-    $llvm = Join-Path $PSScriptRoot "..\.tools\llvm\clang+llvm-18.1.8-x86_64-pc-windows-msvc\bin"
+    $llvm = "C:\RustToolChain\llvm\clang+llvm-18.1.8-x86_64-pc-windows-msvc\bin"
     if (Test-Path (Join-Path $llvm "libclang.dll")) {
         $env:LIBCLANG_PATH = $llvm
     } else {
         throw "Set LIBCLANG_PATH to a directory containing libclang.dll."
     }
 }
-
 $sciter = Join-Path $PSScriptRoot "res\sciter.dll"
 if (-not (Test-Path $sciter)) {
     throw "res\sciter.dll is required; it is embedded into the executable."
